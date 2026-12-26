@@ -2,7 +2,7 @@
 
 This is a virtualized Security Operations Center lab built in VirtualBox on a dedicated laptop, running a Wazuh SIEM and a Windows 11 endpoint with Sysmon. I use it to simulate attacks, write detections mapped to MITRE ATT&CK, and investigate the resulting alerts, to build hands-on detection engineering and log analysis skills.
 
-**Status:** In progress
+**Status: In progress**
 So far, I have built a working Wazuh server. I am currently working on adding the Windows endpoint with Sysmon next so I can actually simulate attacks. - 12/25/2026
 
 ## Goals
