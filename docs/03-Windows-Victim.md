@@ -69,13 +69,13 @@ I restarted the agent with `Restart-Service -Name wazuh`. The agent log (`ossec.
 
 ## Screenshots
 
-![Sysmon running](screenshots/sysmon-running.png)
+![Sysmon running](../screenshots/sysmon-running.png)
 *The Sysmon service running*
 
-![Agent active](screenshots/windows-victim-agent-active.png)
+![Agent active](../screenshots/windows-victim-agent-active.png)
 *`windows-victim` active in the Wazuh dashboard.*
 
-![Sysmon events in Wazuh](screenshots/sysmon-event-in-wazuh.png)
+![Sysmon events in Wazuh](../screenshots/sysmon-event-in-wazuh.png)
 *Sysmon events in Discover, filtered with `event.dataset : "sysmon"`.*
 
 ## What I learned

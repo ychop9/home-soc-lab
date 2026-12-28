@@ -50,9 +50,9 @@ The VirtualBox console can't copy text out, so I connected over SSH from PowerSh
 
 ## Screenshots
 
-![Wazuh dashbaord certificate warning](screenshots/wazuh-dashboard-certificate-warning.png)
+![Wazuh dashbaord certificate warning](../screenshots/wazuh-dashboard-certificate-warning.png)
 
-![Wazuh dashboard home](screenshots/wazuh-dashaboard.png)
+![Wazuh dashboard home](../screenshots/wazuh-dashaboard.png)
 *The dashboard after first login.*
 
 
