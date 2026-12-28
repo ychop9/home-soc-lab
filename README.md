@@ -31,7 +31,7 @@ NAT adapters are used only for downloads and updates.
 | windows-victim | Monitored endpoint | 2 | 4 GB | 64 GB | Built |
 | kali | Attacker | 2 | 2 GB | prebuilt | Planned | 
 
-The host has only 2 physical cores and about 16 GB of RAM, so the Wazuh VM is smaller than the vendor recommends. The reasoning and tradeoffs are in [docs/01-host-and-network.md](docs/01-host-and-network.md).
+The host has only 2 physical cores and about 16 GB of RAM, so the Wazuh VM is smaller than the vendor recommends. The reasoning and tradeoffs are in [docs/01 Host and Network.md](docs/01 Host and Network.md).
 
 ## What works now
 - The Windows endpoint runs Sysmon (v15.31) with a community configuration (SwiftOnSecurity's `sysmon-config`).
@@ -51,10 +51,10 @@ The host has only 2 physical cores and about 16 GB of RAM, so the Wazuh VM is sm
 - [ ] Investigation write-ups
 
 ## Docs
-- [01 - Host and network](docs/01-host-and-network.md)
-- [02 - Wazuh server](docs/02-wazuh-server.md)
-- [03 - Windows victim](docs/03-windows-victim.md)
-- [04 - Troubleshooting log](docs/04-troubleshooting-log.md)
+- [01 - Host and network](docs/01-Host-and-Network.md)
+- [02 - Wazuh server](docs/02-Wazuh-Server.md)
+- [03 - Windows victim](docs/03-Windows-Victim.md)
+- [04 - Troubleshooting log](docs/Troubleshooting-Log.md)
 
 ## Lessons so far
 - Vendor docs change fast. Wazuh released version 5.0.0 while I was building this, and some steps I'd read for 4.x no longer applied, so I check the live docs for every command.

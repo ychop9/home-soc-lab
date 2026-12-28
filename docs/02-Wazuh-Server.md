@@ -17,7 +17,7 @@ Build the SIEM at the center of the lab: an Ubuntu Server VM running Wazuh (mana
 ### 1. Create the VM
 In VirtualBox I created a VM named `wazuh-server` from the Ubuntu Server 24.04 LTS ISO, with 6 GB of RAM, 2 vCPUs, and a 60 GB disk. I ticked **Skip Unattended Installation** so I could choose the network and storage settings myself and avoid default credentials.
 
-These specs are below Wazuh's recommended 4 vCPU / 8 GB / 120 GB for 1-25 agents, because my host only has 2 physical cores. The tradeoffs are in [01 - Host and network](01-host-and-network.md).
+These specs are below Wazuh's recommended 4 vCPU / 8 GB / 120 GB for 1-25 agents, because my host only has 2 physical cores. The tradeoffs are in [01 - Host and network](01 Host and Network.md).
 
 ### 2. Configure network adapters
 - **Adapter 1:** NAT, for internet access during installation.
@@ -36,7 +36,7 @@ I used the command from Wazuh's current quickstart page, which installs version 
 curl -sO https://packages.wazuh.com/production/5.x/installation-assistant/wazuh-install-5.0.0.sh && sudo bash ./wazuh-install-5.0.0.sh -a -id
 ```
 
-My first attempt failed because of two typos in the command (`productions` instead of `production`, and `-s0` with a zero instead of `-sO`). The details are in the [troubleshooting log](04-troubleshooting-log.md).
+My first attempt failed because of two typos in the command (`productions` instead of `production`, and `-s0` with a zero instead of `-sO`). The details are in the [troubleshooting log](Troubleshooting Log.md).
 
 ### 5. Access the dashboard
 I browsed to `https://192.168.56.10` from the Windows host. Chrome showed "Your connection is not private" because Wazuh uses a self-signed certificate. That is expected in a lab, so I accepted it and continued, because I typed the address myself and the server is on an isolated network.
@@ -46,13 +46,13 @@ The VirtualBox console can't copy text out, so I connected over SSH from PowerSh
 ## Verification
 - I can log in to the dashboard at `https://192.168.56.10`.
 - With no agents enrolled, the Agents page was empty. In Wazuh 5.0 the manager no longer appears as its own agent (the old agent 000), so an empty list is expected.
-- After the Windows agent enrolled, the server received its events. See [03 - Windows victim](03-windows-victim.md).
+- After the Windows agent enrolled, the server received its events. See [03 - Windows victim](03 - Windows Victim.md).
 
 ## Screenshots
 
-![Wazuh dashbaord certificate warning](C:\Users\ychop\home-soc-lab\screenshots\Wazuh dashboard certificate warning.PNG)
+![Wazuh dashbaord certificate warning](screenshots/wazuh-dashboard-certificate-warning.png)
 
-![Wazuh dashboard home](C:\Users\ychop\home-soc-lab\screenshots\wazuh dashaboard.PNG)
+![Wazuh dashboard home](screenshots/wazuh-dashaboard.png)
 *The dashboard after first login.*
 
 
@@ -62,4 +62,4 @@ The VirtualBox console can't copy text out, so I connected over SSH from PowerSh
 - Self-signed certificate warnings are normal in a lab, but you should know why you're accepting one.
 
 ## Next
-Build the Windows 11 endpoint, install Sysmon and the Wazuh agent, and confirm events reach the server: [03 - Windows victim](03-windows-victim.md).
+Build the Windows 11 endpoint, install Sysmon and the Wazuh agent, and confirm events reach the server: [03 - Windows victim](03-Windows-Victim.md).

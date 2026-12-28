@@ -54,7 +54,7 @@ VirtualBox also warned that I had assigned more vCPUs than the host has physical
 
 ## Screenshots
 
-![Windows VM connectivity](C:\Users\ychop\home-soc-lab\screenshots\windows connectivity.PNG)
+![Windows VM connectivity](screenshots/windows-connectivity.png)
 *`ipconfig` and a successful ping to the Wazuh server.*
 
 ## What I learned

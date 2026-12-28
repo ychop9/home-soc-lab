@@ -44,7 +44,7 @@ Sysmon generates detailed Windows telemetry (process creation, network connectio
    ```
 3. Verified with `Get-Service Sysmon64` (Running) and by checking Event Viewer under Applications and Services Logs > Microsoft > Windows > Sysmon > Operational.
 
-Two errors along the way are in the [troubleshooting log](04-troubleshooting-log.md): a wrong config filename, and running the installer without administrator rights.
+Two errors along the way are in the [troubleshooting log](Troubleshooting-Log.md): a wrong config filename, and running the installer without administrator rights.
 
 ### 7. Install and enroll the Wazuh agent
 Wazuh 5.0 enrolls agents with a token, so I used the dashboard's **Deploy new agent** generator, not an older tutorial command. I opened the dashboard in the VM's browser at `https://192.168.56.10`, chose Windows, entered the server address and the name `windows-victim`, and ran the generated command in an Administrator PowerShell. The installer doesn't start the agent, so I started the Wazuh service afterward, following the given Wazuh directions. The agent showed as **active** on the Agents page.
@@ -69,20 +69,20 @@ I restarted the agent with `Restart-Service -Name wazuh`. The agent log (`ossec.
 
 ## Screenshots
 
-![Sysmon running](C:\Users\ychop\home-soc-lab\screenshots\sysmon running.PNG)
+![Sysmon running](screenshots/sysmon-running.png)
 *The Sysmon service running*
 
-![Agent active](C:\Users\ychop\home-soc-lab\screenshots\windows victim agent active.PNG)
+![Agent active](screenshots/windows-victim-agent-active.png)
 *`windows-victim` active in the Wazuh dashboard.*
 
-![Sysmon events in Wazuh](C:\Users\ychop\home-soc-lab\screenshots\sysmon event in wazuh.PNG)
+![Sysmon events in Wazuh](screenshots/sysmon-event-in-wazuh.png)
 *Sysmon events in Discover, filtered with `event.dataset : "sysmon"`.*
 
 ## What I learned
 - Sysmon and the Wazuh agent do different jobs: Sysmon creates the detailed logs, and the agent ships them to the server.
 - The agent only collects the default Windows channels until you add a `localfile` block for Sysmon.
 - Wazuh 5.0 stores events as structured fields, so filtering on `event.dataset` is more reliable than a plain-text search.
-- Event time and ingest time can differ. The server clock was about 20 hours behind, which made recent searches look empty (details in the [troubleshooting log](04-troubleshooting-log.md)).
+- Event time and ingest time can differ. The server clock was about 20 hours behind, which made recent searches look empty (details in the [troubleshooting log](Troubleshooting-Log.md)).
 - Evaluation Windows expires after 90 days, so the VM is disposable and snapshots matter.
 
 ## Next
